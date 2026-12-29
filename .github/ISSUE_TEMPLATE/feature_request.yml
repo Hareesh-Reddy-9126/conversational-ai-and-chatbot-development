@@ -1,0 +1,81 @@
+name: ✨ Feature request
+description: Suggest a new rule, UI improvement, test, doc or a future experiment.
+title: "feat(scope): <short summary>"
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement! Please describe the problem first so we can judge the best solution together.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: What does this idea relate to?
+      options:
+        - exp1 — New rule or better triggers
+        - exp1 — Reply content / suggestions
+        - exp1 — Web UI, accessibility or trace inspector
+        - exp1 — API or CLI
+        - exp1 — Tests, docs or visual assets
+        - A future skilling session (exp2–exp14)
+        - Repository / CI / tooling
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Is your request related to something confusing, missing or hard to use?
+      placeholder: "Example: Students often ask about the academic calendar, which currently falls through to R99."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the rule, behaviour or change you would like to see.
+      placeholder: |
+        Example: add rule R18 "Academic Calendar" with triggers like calendar, holidays list, semester dates...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+      validations:
+        required: false
+
+  - type: dropdown
+    id: origin
+    attributes:
+      label: Where does this idea come from?
+      options:
+        - Course handout / skilling session requirement
+        - Classroom demo feedback
+        - Personal idea or open-source best practice
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Extra context
+      description: Sample messages, screenshots, links or anything else that helps explain the request.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this idea has not been proposed yet.
+          required: true
+        - label: I have read the contributing guide and code of conduct.
+          required: true

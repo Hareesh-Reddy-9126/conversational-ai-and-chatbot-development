@@ -1,0 +1,38 @@
+# Normalize text files to LF in the repository; check out LF in the working tree
+* text=auto eol=lf
+
+# Windows scripts keep CRLF on checkout so they run reliably in cmd.exe / PowerShell
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Explicit text types (helps GitHub linguist and diff rendering)
+*.py text diff=python
+*.md text diff=markdown
+*.svg text
+*.yml text
+*.yaml text
+*.toml text
+
+# Binary assets — never touch line endings or show textual diffs
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.pptx binary
+*.zip binary
+
+# Keep generated demo assets and vendored fonts out of GitHub language statistics
+exp1/docs/assets/demo.gif linguist-vendored
+exp1/static/fonts/** linguist-vendored
+
+# Make sure GitHub treats the README files as documentation, not code
+README.md text
+exp1/README.md text

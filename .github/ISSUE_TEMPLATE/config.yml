@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔐 Report a security vulnerability
+    url: https://github.com/Hareesh-Reddy-9126/conversational-ai-and-chatbot-development/security/advisories/new
+    about: Please report security issues privately through GitHub Security Advisories, never as public issues.
+  - name: 📖 CampusMate showcase & docs (exp1)
+    url: https://github.com/Hareesh-Reddy-9126/conversational-ai-and-chatbot-development/tree/main/exp1
+    about: Read the exp1 README, experiment record and showcase guide before opening an issue.
+  - name: 🤝 Contributing guide
+    url: https://github.com/Hareesh-Reddy-9126/conversational-ai-and-chatbot-development/blob/main/CONTRIBUTING.md
+    about: Setup steps, coding standards and PR expectations.
