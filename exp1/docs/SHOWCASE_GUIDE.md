@@ -153,7 +153,7 @@ Semantic landmarks (`main`, `aside`, `role="log"` with `aria-live="polite"`), AR
 Invalid or missing JSON, non-string or missing `message` → 400 with `Send a JSON body like {"message": "What is the fee?"}.`; empty/whitespace → 400 `Type a question first.`; over 500 characters (after trimming) → 400 with the limit message. 404 and 405 also return JSON.
 
 **20. How is it linted and kept reproducible?**
-Ruff (`pyproject.toml`: line length 120, rules `E,F,I,UP,B`, target Python 3.10), `requirements.txt` bound to `Flask>=3.1,<4`, `requirements-dev.txt` pinned to `ruff==0.17.8`, and CI running the same commands on four Python versions.
+Ruff (`pyproject.toml`: line length 120, rules `E,F,I,UP,B`, target Python 3.10), `requirements.txt` bound to `Flask>=3.1.3,<4`, `requirements-dev.txt` pinned to `ruff==0.17.8`, and CI running the same commands on four Python versions.
 
 **21. What was the trickiest part and how did you solve it?**
 Two things: (1) keyword false positives — solved with lookaround regex boundaries and tests (`coffee`, `business`, `this`, `market`); (2) rule conflicts like `hostel fee` vs `exam fee` — solved by deliberate ordering in the `if / elif` chain plus explicit priority tests.

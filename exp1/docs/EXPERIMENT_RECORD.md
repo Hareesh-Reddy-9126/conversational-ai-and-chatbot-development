@@ -282,7 +282,7 @@ curl -X POST http://127.0.0.1:5000/api/chat \
 | Flask API tests (`tests/test_app.py`) | **17 / 17 passed** |
 | Total `unittest` suite | **48 / 48 passed** (`Ran 48 tests ... OK`) |
 | Ruff lint (`ruff check .`) | **All checks passed** |
-| Live HTTP smoke test (health, rules, fee chat, fallback chat, validation, HTML) | Passed locally and in GitHub Actions |
+| Live HTTP smoke test (health, rules, fee chat, fallback chat, validation, HTML) | **Passed locally** against a running `python app.py`; the CI *Live server smoke test* job in `.github/workflows/ci.yml` repeats the same probes on every push |
 | Browser QA (Playwright, Microsoft Edge) | **126 / 126 checks passed** across 1440×900, 1366×768, 1024×768, 768×1024 and 390×844 viewports — chips and typed sends, `R07`/`R02`/`R01` and fallback, rulebook tab, keyboard tab navigation, HTML/script input rendered as text, clearing during a pending request, simulated network error and recovery, zero unexpected console/page errors |
 
 ---

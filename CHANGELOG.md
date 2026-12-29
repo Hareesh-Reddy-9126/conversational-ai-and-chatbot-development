@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `exp2/` — Create a Chatbot Using Keyword Matching (Skill 02).
 - `exp3/` … `exp14/` — the remaining skilling sessions of course 24ALT3303.
 
-## [1.0.0] - 2026-12-26
+## [1.0.0] - 2026-12-29
 
 First public release of the course repository, shipping **Skill 01: CampusMate**.
 

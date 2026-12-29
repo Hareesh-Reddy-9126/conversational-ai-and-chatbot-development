@@ -120,7 +120,7 @@ exp1/
 │   ├── SHOWCASE_GUIDE.md       # 3-minute live demo script + viva question bank
 │   └── Skill1_CampusMate_Showcase.pptx
 ├── screenshots/                # 01-home.png … 06-mobile-full.png
-├── requirements.txt            # Flask>=3.1,<4  (runtime)
+├── requirements.txt            # Flask>=3.1.3,<4  (runtime)
 ├── requirements-dev.txt        # + ruff==0.17.8  (dev / CI)
 ├── pyproject.toml              # Ruff configuration
 ├── run.bat · run.sh · Makefile # One-command launchers and shortcuts
