@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F3F8">
+  <meta name="description" content="CampusMate is a rule-based college helpdesk chatbot built with explicit Python if/elif rules and a live rule inspector.">
+  <title>CampusMate · Rule-Based Chatbot</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Left: project story and rule pipeline -->
+    <section class="intro" aria-labelledby="page-title">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <rect x="2" y="2" width="44" height="44" rx="13" fill="#11152A"/>
+            <path d="M12.5 15h23a3.5 3.5 0 0 1 3.5 3.5v10a3.5 3.5 0 0 1-3.5 3.5H26L18 38v-6h-5.5A3.5 3.5 0 0 1 9 28.5v-10A3.5 3.5 0 0 1 12.5 15Z" fill="#FFD43B" stroke="#11152A" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="17.5" cy="24" r="2.1" fill="#11152A"/>
+            <circle cx="24" cy="24" r="2.1" fill="#11152A"/>
+            <circle cx="30.5" cy="24" r="2.1" fill="#11152A"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">CampusMate</span>
+          <span class="brand-sub">Skill 01 · Rule-based chatbot</span>
+        </div>
+      </header>
+
+      <div class="hero">
+        <div class="hero-stamp" aria-hidden="true">
+          <span>17 rules</span>
+          <span>0 ML models</span>
+        </div>
+        <p class="hero-kicker">College helpdesk, minus the guesswork</p>
+        <h1 id="page-title">Ask.<br>Match.<br><span class="reply-word">Reply.</span></h1>
+        <p class="hero-copy">CampusMate answers campus questions with explicit Python <code>if / elif</code> rules — no machine learning, no external AI APIs, and no hidden magic.</p>
+      </div>
+
+      <div class="pipeline" aria-labelledby="pipeline-title">
+        <div class="pipeline-head">
+          <h2 id="pipeline-title">How a reply is chosen</h2>
+          <span class="pipeline-note">top to bottom</span>
+        </div>
+        <ol class="pipeline-steps">
+          <li>
+            <span class="step-no">01</span>
+            <div class="step-copy">
+              <strong>Normalize</strong>
+              <span>lowercase · strip punctuation</span>
+            </div>
+          </li>
+          <li>
+            <span class="step-no">02</span>
+            <div class="step-copy">
+              <strong>Check</strong>
+              <span>walk 17 rules with if / elif</span>
+            </div>
+          </li>
+          <li>
+            <span class="step-no">03</span>
+            <div class="step-copy">
+              <strong>Match</strong>
+              <span>first matching rule wins</span>
+            </div>
+          </li>
+          <li>
+            <span class="step-no">04</span>
+            <div class="step-copy">
+              <strong>Reply</strong>
+              <span>answer · suggestions · trace</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="session-stats" aria-label="Session statistics">
+        <div class="stat">
+          <span class="stat-value" id="stat-turns">0</span>
+          <span class="stat-label">Messages</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-matched">0</span>
+          <span class="stat-label">Rule hits</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-fallbacks">0</span>
+          <span class="stat-label">Fallbacks</span>
+        </div>
+      </div>
+
+      <p class="intro-foot">Sample campus data for classroom demo.<br>Built with Python + Flask. No ML libraries.</p>
+    </section>
+
+    <!-- Center: live chat -->
+    <main class="chat-card" aria-label="CampusMate chat">
+      <header class="chat-head">
+        <div class="bot-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M5.2 4.5h13.6A2.7 2.7 0 0 1 21.5 7.2v7.1a2.7 2.7 0 0 1-2.7 2.7h-6.3L7 21v-4H5.2a2.7 2.7 0 0 1-2.7-2.7V7.2a2.7 2.7 0 0 1 2.7-2.7Z" fill="#FFFFFF"/>
+            <circle cx="8.2" cy="12.1" r="1.35" fill="#2B4BEE"/>
+            <circle cx="12" cy="12.1" r="1.35" fill="#2B4BEE"/>
+            <circle cx="15.8" cy="12.1" r="1.35" fill="#2B4BEE"/>
+          </svg>
+        </div>
+        <div class="chat-identity">
+          <div class="chat-name-row">
+            <h2>CampusMate</h2>
+            <span class="live-tag">Live demo</span>
+          </div>
+          <p><span class="status-dot" aria-hidden="true"></span>Rule engine online · deterministic replies</p>
+        </div>
+        <button class="ghost-btn" id="clear-chat" type="button" title="Clear conversation" aria-label="Clear conversation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span>Clear chat</span>
+        </button>
+      </header>
+
+      <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Conversation"></div>
+
+      <div class="chat-footer">
+        <div class="suggestions-wrap">
+          <span class="suggestions-label">Try</span>
+          <div class="suggestions" id="suggestions" aria-label="Suggested questions"></div>
+        </div>
+        <form class="composer" id="chat-form" autocomplete="off" novalidate>
+          <label class="sr-only" for="message-input">Type your question</label>
+          <input id="message-input" name="message" type="text" maxlength="500" placeholder="Ask about fees, hostel, exams…" autocomplete="off" autocapitalize="sentences" spellcheck="false">
+          <button class="send-btn" id="send-btn" type="submit" aria-label="Send message">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M5 12h14"/>
+              <path d="m13 6 6 6-6 6"/>
+            </svg>
+          </button>
+        </form>
+        <p class="composer-hint">Press Enter to send · Rule-based answers use sample campus data.</p>
+      </div>
+    </main>
+
+    <!-- Right: live rule inspector -->
+    <aside class="inspector" aria-label="Rule inspector">
+      <div class="inspector-inner">
+        <header class="inspector-head">
+          <div>
+            <p class="inspector-kicker">Under the hood</p>
+            <h2>Rule inspector</h2>
+          </div>
+          <span class="engine-chip"><span class="chip-dot" aria-hidden="true"></span>engine v1.0</span>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Inspector views">
+          <button class="tab is-active" id="tab-trace" type="button" role="tab" aria-selected="true" aria-controls="panel-trace" tabindex="0">Live trace</button>
+          <button class="tab" id="tab-rulebook" type="button" role="tab" aria-selected="false" aria-controls="panel-rulebook" tabindex="-1">Rulebook <span class="tab-count" id="rule-count">18</span></button>
+        </div>
+
+        <section class="tab-panel trace-panel" id="panel-trace" role="tabpanel" aria-labelledby="tab-trace">
+          <div class="trace-empty" id="trace-empty">
+            <div class="trace-art" aria-hidden="true">
+              <svg viewBox="0 0 320 138" focusable="false">
+                <circle cx="18" cy="62" r="7" fill="#FFD43B"/>
+                <path d="M26 62H58" stroke="#5F7BFF" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+                <rect x="62" y="40" width="86" height="44" rx="11" fill="#1A2244" stroke="#5F7BFF" stroke-width="1.6"/>
+                <text x="105" y="66" text-anchor="middle" fill="#EEF2FF" font-size="12" font-family="'JetBrains Mono', Consolas, monospace">match?</text>
+                <path d="M148 62H198" stroke="#35D0A5" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+                <path d="m195 57 6 5-6 5" fill="none" stroke="#35D0A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="204" y="45" width="104" height="34" rx="10" fill="#FFD43B"/>
+                <text x="256" y="66" text-anchor="middle" fill="#11152A" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">yes = reply</text>
+                <path d="M105 84V112H198" fill="none" stroke="#FF8C7A" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="m195 107 6 5-6 5" fill="none" stroke="#FF8C7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="204" y="95" width="104" height="34" rx="10" fill="#2A1D2E" stroke="#FF8C7A" stroke-width="1.4"/>
+                <text x="256" y="116" text-anchor="middle" fill="#FFB3A7" font-size="11.5" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">no = fallback</text>
+              </svg>
+            </div>
+            <h3>See how every reply is decided</h3>
+            <p>Send a message and this panel will show the normalized text, the exact rule that matched, and how many rules were checked.</p>
+            <button class="trace-cta" id="sample-btn" type="button">
+              Try “What is the fee for CSE?”
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="trace-content" id="trace-content" hidden>
+            <ol class="trace-steps">
+              <li class="trace-step">
+                <span class="trace-no">01</span>
+                <div class="trace-body">
+                  <span class="trace-label">You sent</span>
+                  <p class="trace-raw" id="trace-raw"></p>
+                </div>
+              </li>
+              <li class="trace-step">
+                <span class="trace-no">02</span>
+                <div class="trace-body">
+                  <span class="trace-label">Normalized</span>
+                  <code class="trace-code" id="trace-normalized"></code>
+                </div>
+              </li>
+              <li class="trace-step is-match" id="trace-match-step">
+                <span class="trace-no">03</span>
+                <div class="trace-body">
+                  <span class="trace-label">Rule matched</span>
+                  <div class="match-row">
+                    <span class="rule-id" id="trace-rule-id">R07</span>
+                    <strong id="trace-rule-name">Fees &amp; Payment</strong>
+                  </div>
+                  <code class="trace-code trace-code-accent" id="trace-trigger"></code>
+                  <span class="trace-count" id="trace-count"></span>
+                </div>
+              </li>
+              <li class="trace-step">
+                <span class="trace-no">04</span>
+                <div class="trace-body">
+                  <span class="trace-label">Reply built</span>
+                  <p class="trace-result"><strong id="trace-latency">0.05 ms</strong> in Python · <span id="trace-suggestions">4 suggestions</span></p>
+                </div>
+              </li>
+            </ol>
+            <div class="why-box">
+              <span class="why-title">Why this rule?</span>
+              <p id="trace-why"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel rulebook-panel" id="panel-rulebook" role="tabpanel" aria-labelledby="tab-rulebook" hidden>
+          <p class="rulebook-note">Rules run top to bottom and the first match wins. Tap any rule to send its sample question.</p>
+          <div class="rulebook-list" id="rulebook-list">
+            <p class="rulebook-status">Loading rulebook…</p>
+          </div>
+        </section>
+
+        <footer class="inspector-foot">
+          <span class="foot-mark" aria-hidden="true"></span>
+          First match wins. No ML — just Python logic.
+        </footer>
+      </div>
+    </aside>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
