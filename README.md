@@ -206,6 +206,38 @@ No install at all? `run.bat` (Windows) and `run.sh` (macOS/Linux) create a virtu
 
 ---
 
+## 🌐 Live Localhost Links (for Classroom Demo)
+
+| Experiment | Skill | URL | Engine |
+|---|---|---|---|
+| **Exp 1** | 01 — Rule-Based | <http://127.0.0.1:5000> | `if / elif` chain (17 rules + R99) |
+| **Exp 2** | 02 — Keyword Matching | <http://127.0.0.1:5001> | Priority-sorted keyword index (17 intents + fallback) |
+
+**To start both servers:**
+```bash
+# Terminal 1 — Exp 1
+cd exp1 && python app.py
+
+# Terminal 2 — Exp 2
+cd exp2 && $env:PORT="5001"; python app.py   # PowerShell
+# or: PORT=5001 python app.py                 # Bash/WSL/Linux/macOS
+```
+
+**One-command launchers (no manual venv):**
+```bash
+# Exp 1
+cd exp1 && run.bat        # Windows
+cd exp1 && ./run.sh       # Git Bash / WSL / Linux / macOS
+
+# Exp 2
+cd exp2 && run.bat
+cd exp2 && ./run.sh
+```
+
+> **Note:** These are local development servers. For a public URL, deploy to Render/Railway/PythonAnywhere (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+---
+
 ## ✅ Quality gates
 
 Every push and pull request to `main` runs the workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
