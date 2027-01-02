@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CampusMate v2 — Keyword-matching college helpdesk chatbot (Skill 02)" />
+  <title>CampusMate v2 — Keyword-Matching Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}" />
+</head>
+<body>
+  <a href="#chat-input" class="skip-link">Skip to chat input</a>
+
+  <div class="layout" role="application">
+    <!-- Left column: Pipeline + Stats -->
+    <aside class="panel intro" aria-label="Pipeline & session stats">
+      <div class="pipeline" role="img" aria-label="Keyword matching pipeline: normalize → keyword index → priority match → reply with trace">
+        <div class="stage" data-stage="1">
+          <span class="stage-num">1</span>
+          <span class="stage-label">Normalize</span>
+          <span class="stage-desc">NFKC, lowercase, punctuation, whitespace</span>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="stage" data-stage="2">
+          <span class="stage-num">2</span>
+          <span class="stage-label">Keyword Index</span>
+          <span class="stage-desc">Cached whole-word regex per keyword</span>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="stage" data-stage="3">
+          <span class="stage-num">3</span>
+          <span class="stage-label">Priority Match</span>
+          <span class="stage-desc">Highest-priority intent wins</span>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="stage" data-stage="4">
+          <span class="stage-num">4</span>
+          <span class="stage-label">Reply + Trace</span>
+          <span class="stage-desc">Matched keyword, intent, confidence, why</span>
+        </div>
+      </div>
+
+      <div class="stats" aria-live="polite" aria-atomic="true">
+        <div class="stat"><span class="stat-value" id="stat-messages">0</span><span class="stat-label">Messages</span></div>
+        <div class="stat"><span class="stat-value" id="stat-matched">0</span><span class="stat-label">Matched</span></div>
+        <div class="stat"><span class="stat-value" id="stat-fallback">0</span><span class="stat-label">Fallback</span></div>
+        <div class="stat"><span class="stat-value" id="stat-latency">0.0</span><span class="stat-label">Avg ms</span></div>
+      </div>
+
+      <details class="intent-list" open>
+        <summary>Available Intents ({{ total_intents }})</summary>
+        <ul id="intent-list" class="intent-chips"></ul>
+      </details>
+    </aside>
+
+    <!-- Center column: Chat -->
+    <main class="panel chat" role="main" aria-label="Conversation">
+      <header class="chat-header">
+        <h1>CampusMate v2</h1>
+        <span class="badge keyword">Keyword Matching · Skill 02</span>
+      </header>
+
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-atomic="false">
+        <div class="message bot" data-intent="greeting">
+          <div class="message-bubble">
+            <span class="intent-pill" data-intent="greeting">greeting</span>
+            Hello! 👋 I'm <strong>CampusMate v2</strong>, your keyword-matching campus assistant.
+            <br /><br />
+            Ask me about admissions, courses, fees, exams, hostel, placements, or type <kbd>help</kbd> to see every topic I can handle.
+          </div>
+          <div class="message-trace" hidden>
+            <details>
+              <summary>Trace <span class="trace-badge matched">matched</span></summary>
+              <div class="trace-field"><span class="trace-label">Raw input:</span> <span class="trace-value">(initial greeting)</span></div>
+              <div class="trace-field"><span class="trace-label">Normalized:</span> <span class="trace-value">(initial greeting)</span></div>
+              <div class="trace-field"><span class="trace-label">Matched intent:</span> <span class="trace-value">greeting</span></div>
+              <div class="trace-field"><span class="trace-label">Matched keyword:</span> <span class="trace-value">(default)</span></div>
+              <div class="trace-field"><span class="trace-label">Intents checked:</span> <span class="trace-value">0 / 15</span></div>
+              <div class="trace-field"><span class="trace-label">Latency:</span> <span class="trace-value">0.0 ms</span></div>
+              <div class="trace-field"><span class="trace-label">Confidence:</span> <span class="trace-value">0.95</span></div>
+              <div class="trace-field"><span class="trace-label">Why:</span> <span class="trace-value">Welcome message — no matching performed.</span></div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-suggestions" id="chat-suggestions" role="group" aria-label="Suggested follow-ups"></div>
+
+      <form class="chat-input-form" id="chat-form" action="/api/chat" method="post">
+        <div class="input-wrapper">
+          <label for="chat-input" class="visually-hidden">Your message</label>
+          <input
+            type="text"
+            id="chat-input"
+            name="message"
+            placeholder="Type your question… (e.g., \"What is the hostel fee?\")"
+            autocomplete="off"
+            aria-describedby="input-hint"
+            required
+          />
+          <span id="input-hint" class="visually-hidden">Press Enter to send</span>
+        </div>
+        <button type="submit" id="send-btn" aria-label="Send message">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+        <button type="button" class="clear-btn" id="clear-btn" aria-label="Clear conversation">Clear</button>
+      </form>
+
+      <div class="chat-error" id="chat-error" role="alert" aria-live="assertive" hidden></div>
+    </main>
+
+    <!-- Right column: Live Trace Inspector -->
+    <aside class="panel inspector" aria-label="Live trace inspector">
+      <header class="inspector-header">
+        <h2>Live Trace</h2>
+        <span class="badge" id="inspector-status">Waiting…</span>
+      </header>
+
+      <div class="inspector-content" id="inspector-content">
+        <p class="placeholder">Send a message to see the trace.</p>
+      </div>
+
+      <details class="intent-details" id="intent-details" hidden>
+        <summary>Intent Details</summary>
+        <div class="intent-detail-content" id="intent-detail-content"></div>
+      </details>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <p>CampusMate v2 — Skill 02: Create a Chatbot Using Keyword Matching · <a href="../README.md">Course repo</a> · <a href="https://github.com/Hareesh-Reddy-9126/conversational-ai-and-chatbot-development">GitHub</a> · Fictional campus data</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

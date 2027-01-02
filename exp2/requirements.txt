@@ -1,0 +1,2 @@
+# CampusMate v2 runtime dependency (the rule engine itself uses only the stdlib)
+Flask>=3.1.3,<4

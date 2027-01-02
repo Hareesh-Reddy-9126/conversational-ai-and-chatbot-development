@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "version": "2.0.0",
+    "description": "CampusMate v2 — Keyword-matching chatbot for CampusMate Institute (fictional sample data). Intents are checked in priority order (highest first). Each intent has keywords; first keyword match wins. Fallback when no keyword matches.",
+    "default_confidence": 0.9,
+    "fallback_confidence": 0.0
+  },
+  "intents": [
+    {
+      "id": "greeting",
+      "name": "Greeting",
+      "description": "Say hello and offer help",
+      "keywords": ["hello", "hi", "hey", "good morning", "good afternoon", "good evening", "greetings"],
+      "response": "Hello! 👋 I'm CampusMate v2, your keyword-matching campus assistant.\n\nAsk me about admissions, courses, fees, exams, hostel, placements, or type \"help\" to see every topic I can handle.",
+      "suggestions": ["What can you do?", "Courses offered", "Fee structure", "Admission process"],
+      "priority": 10,
+      "confidence": 0.95
+    },
+    {
+      "id": "goodbye",
+      "name": "Goodbye",
+      "description": "Say goodbye politely",
+      "keywords": ["bye", "goodbye", "see you", "farewell", "exit", "quit", "later"],
+      "response": "Goodbye! 👋 Feel free to come back if you have more questions about campus life.",
+      "suggestions": ["Hello", "What can you do?"],
+      "priority": 10,
+      "confidence": 0.95
+    },
+    {
+      "id": "thanks",
+      "name": "Thanks",
+      "description": "Acknowledge thanks",
+      "keywords": ["thanks", "thank you", "thx", "ty", "appreciate"],
+      "response": "You're welcome! 😊 Is there anything else I can help you with?",
+      "suggestions": ["What can you do?", "Courses offered", "Fee structure"],
+      "priority": 10,
+      "confidence": 0.95
+    },
+    {
+      "id": "help",
+      "name": "Help & Menu",
+      "description": "Show all available topics",
+      "keywords": ["help", "menu", "what can you do", "topics", "commands", "options"],
+      "response": "Here's what I can help you with:\n\n🎓 **Admissions** — process, requirements, dates\n📚 **Courses & Departments** — programs offered\n💰 **Fees & Payment** — tuition, payment methods, deadlines\n🏠 **Hostel** — on-campus accommodation, fees, facilities\n🚌 **Transport** — bus routes, timings, fees\n📖 **Library** — hours, resources, borrowing\n🏢 **Placements** — companies, packages, stats\n🎪 **Events & Clubs** — cultural, technical, sports\n📝 **Exams & Timetable** — schedule, rules, results\n📊 **Results** — grades, transcripts, re-evaluation\n🕐 **Office Hours** — admin, faculty contact times\n📞 **Contact & Location** — address, phone, email\n💬 **Small talk** — greeting, thanks, goodbye, help\n\nJust type your question naturally — I match keywords to find the best answer.",
+      "suggestions": ["Admission process", "Fee structure", "Hostel facilities", "Placement stats"],
+      "priority": 5,
+      "confidence": 0.9
+    },
+    {
+      "id": "admissions",
+      "name": "Admissions",
+      "description": "Admission process, requirements, important dates",
+      "keywords": ["admission", "admissions", "apply", "application", "enroll", "enrollment", "entrance", "eligibility", "cutoff", "merit list", "counseling", "seat allotment", "document", "required documents", "last date", "deadline"],
+      "response": "📋 **Admissions at CampusMate Institute (sample data)**\n\n**Process:** Online application → Entrance exam (CMEE) → Merit list → Counseling → Seat allotment → Fee payment → Document verification.\n\n**Key dates (tentative):**\n- Application opens: 1st March\n- Application closes: 30th April\n- CMEE exam: 2nd week of May\n- Results: 4th week of May\n- Counseling: June\n\n**Eligibility:** 10+2 with 60% aggregate (PCM for Engineering, PCB for Medical).\n\n**Documents needed:** 10th & 12th mark sheets, CMEE score card, transfer certificate, migration certificate, caste certificate (if applicable), passport photos, ID proof.\n\nVisit the Admissions Office (Block A, Ground Floor) or email admissions@campusmate.edu.in",
+      "suggestions": ["Admission eligibility", "Required documents", "CMEE exam pattern", "Important dates"],
+      "priority": 50,
+      "confidence": 0.9
+    },
+    {
+      "id": "courses",
+      "name": "Courses & Departments",
+      "description": "Programs offered, departments, specializations",
+      "keywords": ["course", "courses", "program", "programs", "department", "departments", "branch", "branches", "specialization", "specializations", "btech", "mtech", "mba", "bca", "mca", "bba", "bsc", "msc", "phd", "curriculum", "syllabus", "subjects"],
+      "response": "🎓 **Courses at CampusMate Institute (sample data)**\n\n**B.Tech (4 years):** Computer Science & Engineering, Electronics & Communication, Mechanical, Civil, Electrical, Information Technology, AI & Data Science.\n\n**M.Tech (2 years):** CSE, VLSI Design, Thermal Engineering, Structural Engineering, Power Systems.\n\n**MBA (2 years):** Finance, Marketing, HR, Operations, Business Analytics.\n\n**BCA / MCA (3/2 years):** Computer Applications.\n\n**BBA (3 years):** Business Administration.\n\n**B.Sc / M.Sc (3/2 years):** Physics, Chemistry, Mathematics, Biotechnology.\n\n**Ph.D.:** All engineering and science disciplines.\n\nEach department has its own curriculum, labs, and industry partnerships. Detailed syllabi on the website.",
+      "suggestions": ["CSE curriculum", "MBA specializations", "PhD admission", "Department contacts"],
+      "priority": 50,
+      "confidence": 0.9
+    },
+    {
+      "id": "fees",
+      "name": "Fees & Payment",
+      "description": "Tuition fees, payment methods, deadlines, refunds",
+      "keywords": ["fee", "fees", "tuition", "payment", "pay", "cost", "price", "amount", "installment", "instalment", "deadline", "due date", "refund", "scholarship", "concession", "waiver", "online payment", "demand draft", "net banking", "upi"],
+      "response": "💰 **Fee Structure at CampusMate Institute (sample data, per annum)**\n\n**B.Tech:** ₹1,45,000 (Tuition ₹1,20,000 + Other ₹25,000)\n**M.Tech:** ₹1,10,000\n**MBA:** ₹1,80,000\n**BCA:** ₹75,000\n**MCA:** ₹90,000\n**BBA:** ₹85,000\n**B.Sc / M.Sc:** ₹55,000 / ₹65,000\n**Ph.D.:** ₹45,000\n\n**Hostel fee:** ₹75,000/year (incl. mess) — see *hostel* topic.\n**Transport fee:** ₹18,000/year — see *transport* topic.\n\n**Payment modes:** Online (Net banking, UPI, Cards), Demand Draft, Bank challan.\n**Installments:** 2 per semester (at start & mid-semester).\n**Refund policy:** As per UGC/AICTE norms — full refund before counseling closure, proportionate after.\n\nFee Office: Block A, 1st Floor | fees@campusmate.edu.in | 040-23456789",
+      "suggestions": ["Hostel fee details", "Transport fee", "Scholarships", "Payment methods"],
+      "priority": 60,
+      "confidence": 0.9
+    },
+    {
+      "id": "hostel",
+      "name": "Hostel",
+      "description": "On-campus accommodation, facilities, fees, rules",
+      "keywords": ["hostel", "hostels", "accommodation", "room", "rooms", "mess", "food", "stay", "living", "boarding", "lodging", "dormitory", "dorm", "warden", "curfew", "visitor", "laundry", "wifi", "internet", "single", "double", "triple", "sharing"],
+      "response": "🏠 **Hostel Facilities at CampusMate Institute (sample data)**\n\n**Capacity:** 1,200 students (600 boys, 600 girls) across 4 blocks.\n\n**Room types & annual fee (incl. mess):**\n- Triple sharing: ₹65,000\n- Double sharing: ₹75,000\n- Single occupancy: ₹95,000 (limited)\n\n**Facilities:** WiFi, 24/7 water & power, laundry, common rooms, gym, indoor games, study halls, mess (veg/non-veg), RO water, CCTV, biometric entry.\n\n**Rules:** Curfew 10:00 PM (girls), 11:00 PM (boys). Visitors allowed till 7:00 PM in common area. Ragging strictly prohibited.\n\n**Allotment:** First-come-first-served after fee payment. Preference to outstation students.\n\nHostel Office: Block H, Ground Floor | hostel@campusmate.edu.in | 040-23456790",
+      "suggestions": ["Hostel fee details", "Room types", "Mess menu", "Hostel rules"],
+      "priority": 70,
+      "confidence": 0.9
+    },
+    {
+      "id": "transport",
+      "name": "Transport",
+      "description": "Bus routes, timings, fees, pickup points",
+      "keywords": ["transport", "bus", "buses", "route", "routes", "timing", "timings", "schedule", "pickup", "drop", "pickup point", "bus stop", "bus fee", "bus fees", "transport fee", "shuttle", "van"],
+      "response": "🚌 **Transport at CampusMate Institute (sample data)**\n\n**Routes:** 12 bus routes covering 45 km radius — major areas: Secunderabad, Jubilee Hills, Banjara Hills, Gachibowli, HITEC City, Madhapur, Kondapur, Miyapur, Kukatpally, LB Nagar, Dilsukhnagar, Uppal, ECIL, Alwal, Bowenpally.\n\n**Timings:** First pickup 6:30 AM, last drop 7:30 PM (extended during exams).\n\n**Annual fee:** ₹18,000 (payable in 2 installments).\n\n**Fleet:** 25 buses (all BS-VI, GPS tracked, CCTV, speed governors).\n\n**Bus pass:** Issued after fee payment — show at boarding. Real-time tracking via CampusMate app.\n\nTransport Office: Block A, Ground Floor | transport@campusmate.edu.in | 040-23456791",
+      "suggestions": ["Bus routes", "Transport fee", "Pickup points", "Bus tracking app"],
+      "priority": 60,
+      "confidence": 0.9
+    },
+    {
+      "id": "library",
+      "name": "Library",
+      "description": "Library hours, resources, borrowing rules, digital access",
+      "keywords": ["library", "book", "books", "journal", "journals", "ebook", "ebooks", "digital", "database", "databases", "borrow", "borrowing", "issue", "return", "renew", "fine", "overdue", "catalog", "catalogue", "reference", "reading room", "study room", "librarian", "hours", "timing", "open", "close", "subscription", "ieee", "springer", "elsevier", "scopus", "web of science"],
+      "response": "📖 **Central Library at CampusMate Institute (sample data)**\n\n**Hours:** Mon–Sat 8:00 AM – 10:00 PM, Sun 10:00 AM – 6:00 PM (extended during exams).\n\n**Collection:** 85,000+ volumes, 450 print journals, 12,000+ e-journals (IEEE, Springer, Elsevier, Scopus, Web of Science), 5,000+ e-books, NPTEL videos, SWAYAM courses.\n\n**Borrowing:**\n- UG: 4 books for 14 days\n- PG: 6 books for 21 days\n- PhD: 10 books for 30 days\n- Faculty: 15 books for 90 days\n\n**Renewal:** 2× online (if not reserved). Fine: ₹5/day after due date.\n\n**Digital access:** Remote login via Shibboleth/VPN. Institutional repository for theses.\n\n**Facilities:** 300 seating, 50 PCs, discussion rooms, photocopy, printing, scanner.\n\nLibrarian: Dr. R. Sharma | library@campusmate.edu.in | 040-23456792",
+      "suggestions": ["Library hours", "Borrowing rules", "Digital databases", "E-journals access"],
+      "priority": 50,
+      "confidence": 0.9
+    },
+    {
+      "id": "placements",
+      "name": "Placements",
+      "description": "Placement stats, companies, packages, preparation",
+      "keywords": ["placement", "placements", "job", "jobs", "career", "careers", "company", "companies", "recruiter", "recruiters", "package", "packages", "salary", "ctc", "lpa", "highest", "average", "median", "internship", "internships", "training", "preparation", "aptitude", "coding", "interview", "gd", "group discussion", "technical round", "hr round", "placement cell", "tpo", "training and placement"],
+      "response": "🏢 **Placements at CampusMate Institute (sample data — 2025 batch)**\n\n**Overall:** 92% placed | 280+ companies visited\n\n**Top recruiters:** Microsoft, Amazon, Google, Goldman Sachs, Morgan Stanley, Deloitte, EY, KPMG, PwC, TCS, Infosys, Wipro, Cognizant, Capgemini, Accenture, Tech Mahindra, L&T, Bosch, Siemens, Qualcomm, NVIDIA, Adobe, Salesforce, Oracle, SAP.\n\n**Packages (CTC):**\n- Highest: ₹52 LPA (Google, Microsoft)\n- Top 10% average: ₹28 LPA\n- Overall average: ₹12.5 LPA\n- Median: ₹9.8 LPA\n\n**Branch-wise (B.Tech average):** CSE ₹18.2L, ECE ₹11.5L, IT ₹14.8L, Mech ₹8.2L, Civil ₹7.5L, EEE ₹9.1L.\n\n**Internships:** 85% students with summer internships (stipend ₹15K–80K/month).\n\n**Prep support:** Aptitude classes, coding bootcamps, mock interviews, GD/PI workshops, resume clinics.\n\nTPO: Prof. A. Reddy | placements@campusmate.edu.in | 040-23456793",
+      "suggestions": ["Highest package", "Branch-wise stats", "Internship opportunities", "Preparation resources"],
+      "priority": 50,
+      "confidence": 0.9
+    },
+    {
+      "id": "events",
+      "name": "Events & Clubs",
+      "description": "Cultural fest, tech fest, clubs, student activities",
+      "keywords": ["event", "events", "fest", "festival", "cultural", "technical", "tech fest", "hackathon", "club", "clubs", "society", "societies", "student", "activity", "activities", "workshop", "seminar", "conference", "competition", "participate", "registration", "auditions", "dance", "music", "drama", "literary", "quiz", "coding", "robotics", "innovation", "entrepreneurship", "tedx", "cultural night", "annual day"],
+      "response": "🎪 **Events & Clubs at CampusMate Institute (sample data)**\n\n**Major annual fests:**\n- **Kriti** (Tech Fest, Feb): Hackathons, coding contests, robotics, project expo, tech talks — 5000+ participants.\n- **Sargam** (Cultural Fest, Mar): Dance, music, drama, fashion show, literary events, celebrity night — 8000+ footfall.\n- **Udaan** (Sports Meet, Jan): Cricket, football, basketball, badminton, athletics, indoor games.\n\n**Active clubs (25+):**\n- Technical: CodeCell, Robotics, AI/ML, CyberSec, IoT, Electronics, AutoClub.\n- Cultural: Nritya (dance), Sangeet (music), Natya (drama), Literary, FineArts, Photography.\n- Social: NSS, NCC, Rotaract, E-Cell, GreenClub, QuizClub.\n\n**Regular events:** Weekly tech talks, monthly hackathons, quarterly alumni meets, TEDxCampusMate (annual).\n\nStudent Affairs: Dean Students | studentaffairs@campusmate.edu.in | 040-23456794",
+      "suggestions": ["Kriti tech fest", "Sargam cultural fest", "Club list", "Upcoming events"],
+      "priority": 40,
+      "confidence": 0.85
+    },
+    {
+      "id": "exams",
+      "name": "Exams & Timetable",
+      "description": "Exam schedule, rules, hall tickets, timetable",
+      "keywords": ["exam", "exams", "examination", "test", "mid", "midterm", "endterm", "semester", "sessional", "practical", "viva", "timetable", "schedule", "date sheet", "hall ticket", "admit card", "seat", "venue", "duration", "pattern", "marks", "grading", "backlog", "supply", "supplementary", "re-exam", "reappear", "malpractice", "unfair means"],
+      "response": "📝 **Exams & Timetable at CampusMate Institute (sample data)**\n\n**Pattern:** Continuous evaluation (30%) + End-semester (70%).\n\n**Sessionals:** 2 per semester (Week 6 & Week 12), 1.5 hrs, 30 marks each.\n**End-semester:** 3 hrs, 70 marks. Practical/viva separate.\n\n**Timetable:** Released 3 weeks before exams on ERP & notice boards.\n\n**Hall ticket:** Download from ERP 1 week before — mandatory with ID card.\n\n**Grading:** Relative grading (A+ to F). SGPA/CGPA on 10-point scale.\n\n**Rules:** 75% attendance mandatory. No mobile/smart devices. Calculator as per syllabus.\n\n**Supplementary:** Within 3 weeks of results. Fee: ₹1,000/paper.\n\nController of Examinations: Block A, 2nd Floor | exams@campusmate.edu.in | 040-23456795",
+      "suggestions": ["Exam timetable", "Hall ticket", "Grading system", "Supplementary exams"],
+      "priority": 50,
+      "confidence": 0.9
+    },
+    {
+      "id": "results",
+      "name": "Results",
+      "description": "Grade cards, transcripts, re-evaluation, CGPA",
+      "keywords": ["result", "results", "grade", "grades", "mark", "marks", "score", "scores", "cgpa", "sgpa", "transcript", "transcripts", "grade card", "gradecard", "mark sheet", "marksheet", "revaluation", "reevaluation", "recheck", "rechecking", "photocopy", "answer script", "answer sheet", "provisional", "degree", "certificate", "pass", "fail", "backlog", "clearance"],
+      "response": "📊 **Results at CampusMate Institute (sample data)**\n\n**Declaration:** End-semester results within 3 weeks of last exam.\n\n**Access:** ERP portal (student login) → Results tab. SMS/email notification.\n\n**Grade card:** Shows course, credits, grade, grade points, SGPA, CGPA. Downloadable PDF.\n\n**Re-evaluation:** Apply within 7 days of result. Fee: ₹500/paper. Result in 10 days.\n**Photocopy of answer script:** ₹300/paper (apply with re-eval or separately).\n\n**Transcripts:** Official (sealed) — ₹200/set, 5 working days. Unofficial — instant on ERP.\n\n**Provisional certificate:** Auto-generated on completion — download from ERP.\n**Degree certificate:** Convocation (annual) or apply ₹500 + 15 days.\n\n**Backlog clearance:** Supplementary exams → updated grade card → CGPA recalculated.\n\nExamination Section: Block A, 2nd Floor | results@campusmate.edu.in | 040-23456796",
+      "suggestions": ["Check results", "Re-evaluation process", "Transcript request", "Provisional certificate"],
+      "priority": 55,
+      "confidence": 0.9
+    },
+    {
+      "id": "office_hours",
+      "name": "Office Hours",
+      "description": "Administrative and faculty contact hours",
+      "keywords": ["office hour", "office hours", "timing", "timings", "when", "open", "close", "availability", "meet", "appointment", "contact", "reach", "faculty", "professor", "hod", "dean", "director", "registrar", "controller", "librarian", "warden", "tpo", "admin", "administration", "office"],
+      "response": "🕐 **Office Hours at CampusMate Institute (sample data)**\n\n**Administrative offices (Mon–Fri, 9:30 AM – 5:00 PM, Sat 10:00 AM – 1:00 PM):**\n- Director's Office: Mon/Wed/Fri 11:00–1:00 (appt. preferred)\n- Registrar: Tue/Thu 2:00–4:00\n- Dean Academics: Mon 3:00–5:00\n- Dean Students: Wed 10:00–12:00\n- Controller of Exams: Tue/Thu 11:00–1:00\n- TPO: Mon–Fri 2:00–4:00\n- Librarian: Mon–Sat 10:00–12:00\n- Chief Warden: Mon/Wed/Fri 4:00–5:00\n\n**Faculty:** Each professor posts 4 hrs/week on department notice board & ERP.\n\n**Appointments:** Email directly or use ERP → Appointment Request.\n\n**Emergency contact (after hours):** Security Control Room 040-23456700",
+      "suggestions": ["Registrar office hours", "Faculty contact", "Dean appointments", "Emergency contact"],
+      "priority": 45,
+      "confidence": 0.85
+    },
+    {
+      "id": "contact",
+      "name": "Contact & Location",
+      "description": "Campus address, phone, email, map, directions",
+      "keywords": ["contact", "address", "location", "where", "phone", "telephone", "email", "mail", "map", "direction", "directions", "how to reach", "nearest", "metro", "station", "airport", "railway", "bus stand", "landmark", "pin code", "pincode", "zip"],
+      "response": "📍 **CampusMate Institute — Contact & Location (sample data)**\n\n**Address:** CampusMate Institute of Technology & Science\nSurvey No. 145, Knowledge Park, Outer Ring Road Junction\nHyderabad – 500 084, Telangana, India\n\n**Phone:** +91-40-23456789 (Reception, 9 AM – 5 PM)\n**Email:** info@campusmate.edu.in\n**Website:** www.campusmate.edu.in\n\n**Nearest landmarks:**\n- ORR Exit 12 (2 km)\n- Raidurg Metro Station (Blue Line) — 3 km\n- HITEC City MMTS — 4 km\n- Rajiv Gandhi Intl Airport — 28 km\n- Secunderabad Junction — 22 km\n- Jubilee Hills Check Post Bus Stop — 1.5 km\n\n**Campus map & directions:** www.campusmate.edu.in/contact\n\n**Grievance redressal:** grievances@campusmate.edu.in | UGC portal link on website",
+      "suggestions": ["Campus map", "Metro directions", "Email directory", "Grievance portal"],
+      "priority": 40,
+      "confidence": 0.85
+    },
+    {
+      "id": "scholarships",
+      "name": "Scholarships",
+      "description": "Scholarship schemes, eligibility, application process",
+      "keywords": ["scholarship", "scholarships", "financial aid", "aid", "grant", "fellowship", "stipend", "merit", "means", "merit-cum-means", "sc", "st", "obc", "ews", "minority", "central", "state", "private", "corporate", "application", "apply", "deadline", "renewal", "amount", "percentage", "waiver", "concession", "freepart", "full fee", "tuition waiver"],
+      "response": "🎓 **Scholarships at CampusMate Institute (sample data)**\n\n**Institute Merit Scholarships (per annum):**\n- Top 3 in each branch (JEE/CMEE rank): 100% tuition waiver\n- Next 5%: 50% tuition waiver\n- Next 10%: 25% tuition waiver\n- SGPA ≥ 9.0 every semester: 10% tuition waiver (renewable)\n\n**Government Schemes:**\n- Post-Matric (SC/ST/OBC/EWS/Minority): As per Govt. norms — apply on NSP.\n- TS EPASS (Telangana): Fee reimbursement for eligible categories.\n- Central Sector Scheme: ₹10,000/yr for top 80th percentile (12th boards).\n- AICTE Pragati/Saksham: For girls/differently-abled in technical courses.\n\n**Corporate/Alumni Scholarships:**\n- CampusMate Alumni Association: 5× ₹25,000/yr (merit-cum-means).\n- TCS / Infosys / Wipro merit awards: ₹15,000–50,000.\n\n**Application:** NSP (National Scholarship Portal) for govt. schemes. Institute portal for merit scholarships (auto-considered). Deadlines: Govt. — Oct 31; Institute — Sep 15.\n\nScholarship Cell: Block A, 1st Floor | scholarships@campusmate.edu.in | 040-23456797",
+      "suggestions": ["Merit scholarship criteria", "Government schemes", "Application deadlines", "Renewal process"],
+      "priority": 45,
+      "confidence": 0.85
+    }
+  ],
+  "fallback": {
+    "id": "fallback",
+    "name": "Fallback",
+    "description": "No keyword matched — honest fallback with suggestions",
+    "response": "I don't have a rule for that yet. 😊\n\nI can help with: admissions, courses, fees, hostel, transport, library, placements, events, exams, results, office hours, contact, scholarships — or just say hello!\n\nTry one of the suggestions below, or type \"help\" for the full list.",
+    "suggestions": ["Admission process", "Fee structure", "Hostel facilities", "Placement stats", "What can you do?"]
+  }
+}

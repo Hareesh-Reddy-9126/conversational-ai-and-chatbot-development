@@ -12,7 +12,7 @@ From transparent Python `if / elif` rules to a deployable AI chatbot — built o
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Flask 3](https://img.shields.io/badge/Flask-3.x-000000?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
-[![Skills shipped](https://img.shields.io/badge/skilling%20sessions-1%20of%2014%20shipped-FFD43B?labelColor=11152A)](#-skilling-session-roadmap)
+[![Skills shipped](https://img.shields.io/badge/skilling%20sessions-2%20of%2014%20shipped-FFD43B?labelColor=11152A)](#-skilling-session-roadmap)
 [![Open Source Love](https://img.shields.io/badge/Open%20Source-%E2%9D%A4-FF69B4.svg)](#-contributing)
 
 [**Skill 01 · CampusMate**](exp1/README.md) · [Course snapshot](#-course-snapshot) · [14-session roadmap](#-skilling-session-roadmap) · [Repository layout](#-repository-layout) · [Quick start](#-quick-start) · [Quality gates](#-quality-gates) · [Contributing](#-contributing)
@@ -85,7 +85,7 @@ All 14 skilling sessions below are listed in the course handout and map to **CO5
 | # | Skilling session | What it covers | Status | Folder |
 |:--:|---|---|:--:|---|
 | **01** | **Build a Rule-Based Chatbot Using Python** | Explicit `if / elif` rules, deterministic replies, explainable trace | ✅ **Complete** | [`exp1/`](exp1/README.md) |
-| 02 | Create a Chatbot Using Keyword Matching | Keyword lookup and response mapping | ⏳ Planned | `exp2/` |
+| **02** | **Create a Chatbot Using Keyword Matching** | Priority-sorted keyword index, JSON-driven intents, confidence scores | ✅ **Complete** | [`exp2/`](exp2/README.md) |
 | 03 | Text Preprocessing Using Python | Lowercasing, punctuation, regex cleaning, normalization | ⏳ Planned | `exp3/` |
 | 04 | Tokenization and Stop-word Removal Using NLTK | NLTK tokenizers, stop words, text cleaning | ⏳ Planned | `exp4/` |
 | 05 | Develop a Simple FAQ Chatbot | FAQ matching and retrieval | ⏳ Planned | `exp5/` |
@@ -99,7 +99,7 @@ All 14 skilling sessions below are listed in the course handout and map to **CO5
 | 13 | Create a Chatbot Using Streamlit | Streamlit chat application | ⏳ Planned | `exp13/` |
 | 14 | Develop and Deploy a Simple Chatbot Application | Packaging and deployment | ⏳ Planned | `exp14/` |
 
-> **Progress:** `1 / 14` skilling sessions shipped. Watch this space — and the [CHANGELOG](CHANGELOG.md) — as the semester progresses.
+> **Progress:** `2 / 14` skilling sessions shipped. Watch this space — and the [CHANGELOG](CHANGELOG.md) — as the semester progresses.
 
 ---
 
@@ -131,6 +131,24 @@ conversational-ai-and-chatbot-development/
 │   ├── pyproject.toml            # Ruff configuration
 │   ├── Makefile / run.sh / run.bat
 │   └── README.md                 # Full CampusMate showcase
+├── exp2/                         # ⭐ Skill 02 — CampusMate v2, keyword-matching chatbot
+│   ├── app.py                    # Flask JSON API + web showcase entry point
+│   ├── chatbot.py                # Keyword engine, priority-sorted intents, JSON-driven, CLI
+│   ├── rules.json                # 15 intents + fallback: keywords, responses, priority, confidence
+│   ├── templates/index.html      # Chat workspace, trace inspector, Intent Index
+│   ├── static/                   # styles.css, app.js, favicon, self-hosted fonts (+ OFL licences)
+│   ├── tests/                    # 55 unittest checks (test_chatbot.py + test_app.py)
+│   ├── docs/
+│   │   ├── assets/               # Animated 3D banner, architecture diagram, demo.gif
+│   │   ├── EXPERIMENT_RECORD.md  # Aim, procedure, observations, result, viva notes
+│   │   ├── SHOWCASE_GUIDE.md     # 3-minute demo script and Q&A
+│   │   └── Skill2_CampusMate_Showcase.pptx
+│   ├── screenshots/              # Desktop + mobile screenshots
+│   ├── requirements.txt          # Runtime dependency: Flask 3.x
+│   ├── requirements-dev.txt      # + Ruff
+│   ├── pyproject.toml            # Ruff configuration
+│   ├── Makefile / run.sh / run.bat
+│   └── README.md                 # Full CampusMate v2 showcase
 ├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
 ├── SECURITY.md
